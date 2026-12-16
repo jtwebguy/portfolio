@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Morgan — Designer & Developer</title>
+<meta name="description" content="Portfolio of Alex Morgan (placeholder content).">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Modern CSS showcase:
+   @property animated gradients · scroll-driven animations ·
+   container queries · :has() · CSS nesting · oklch + color-mix ·
+   light-dark() · bento grid · view transitions · backdrop-filter ·
+   text-wrap: balance · SVG grain · reduced-motion support
+   ============================================================ */
+
+@property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --hue   { syntax: "<number>"; inherits: true;  initial-value: 280; }
+
+:root {
+  --hue: 280;
+  --bg:      light-dark(oklch(97% 0.01 var(--hue)), oklch(14% 0.02 var(--hue)));
+  --surface: light-dark(oklch(100% 0 0 / .7),       oklch(20% 0.03 var(--hue) / .6));
+  --text:    light-dark(oklch(20% 0.03 var(--hue)), oklch(95% 0.01 var(--hue)));
+  --muted:   color-mix(in oklch, var(--text) 60%, transparent);
+  --line:    color-mix(in oklch, var(--text) 12%, transparent);
+  --accent:  oklch(72% 0.2 var(--hue));
+  --accent-2:oklch(78% 0.17 calc(var(--hue) + 80));
+  --accent-3:oklch(75% 0.18 calc(var(--hue) - 70));
+  --radius: 1.5rem;
+  --sans: "Space Grotesk", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  color-scheme: dark light;
+  animation: hue-drift 30s linear infinite;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+@keyframes hue-drift { 50% { --hue: 330; } }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+::selection { background: var(--accent); color: oklch(15% 0 0); }
+
+/* Film grain overlay */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100;
+  opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Aurora blobs */
+.aurora {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; filter: blur(80px) saturate(1.4);
+  & span {
+    position: absolute; width: 45vmax; aspect-ratio: 1; border-radius: 50%; opacity: .45;
+    animation: float 22s ease-in-out infinite alternate;
+  }
+  & span:nth-child(1) { background: var(--accent);   top: -15%; left: -10%; }
+  & span:nth-child(2) { background: var(--accent-2); bottom: -20%; right: -10%; animation-delay: -7s; }
+  & span:nth-child(3) { background: var(--accent-3); top: 30%; left: 40%; width: 30vmax; animation-delay: -14s; }
+}
+@keyframes float {
+  to { transform: translate(10vw, 8vh) scale(1.2) rotate(60deg); }
+}
+
+/* Scroll progress bar (scroll-driven animation) */
+.progress {
+  position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  animation: grow linear both; animation-timeline: scroll(root);
+}
+@keyframes grow { from { transform: scaleX(0); } }
+
+.wrap { width: min(1200px, 100% - 2rem); margin-inline: auto; }
+
+/* ---------- Nav (glass) ---------- */
+nav {
+  position: fixed; top: 1rem; left: 50%; translate: -50% 0; z-index: 50;
+  display: flex; gap: .25rem; align-items: center; padding: .4rem;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: 0 10px 40px -10px oklch(0% 0 0 / .4);
+  & a {
+    text-decoration: none; font-size: .9rem; padding: .5rem 1rem; border-radius: 999px;
+    transition: background .3s, color .3s;
+    &:hover { background: color-mix(in oklch, var(--accent) 20%, transparent); }
+  }
+  & button {
+    border: 0; cursor: pointer; width: 2.4rem; aspect-ratio: 1; border-radius: 50%;
+    background: var(--text); color: var(--bg); font-size: 1rem;
+  }
+}
+@media (max-width: 560px) { nav a:not(.keep) { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100svh; display: grid; place-content: center; text-align: center;
+  padding: 8rem 1rem 4rem; position: relative;
+}
+.badge {
+  display: inline-flex; gap: .6rem; align-items: center; margin-inline: auto;
+  font: 500 .8rem var(--mono); padding: .45rem 1rem; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); backdrop-filter: blur(10px);
+  & i {
+    width: .55rem; aspect-ratio: 1; border-radius: 50%; background: oklch(78% 0.2 150);
+    box-shadow: 0 0 0 0 oklch(78% 0.2 150); animation: ping 2s infinite;
+  }
+}
+@keyframes ping { 70%, 100% { box-shadow: 0 0 0 10px transparent; } }
+
+h1 {
+  font-size: clamp(3rem, 11vw, 9.5rem); line-height: .9; letter-spacing: -.05em;
+  font-weight: 700; margin-block: 1.5rem; text-wrap: balance;
+  & em {
+    font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.02em;
+    background: linear-gradient(110deg, var(--accent), var(--accent-2) 40%, var(--accent-3) 70%, var(--accent));
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 6s linear infinite;
+  }
+}
+@keyframes shine { to { background-position: -250% 0; } }
+
+.hero p { max-width: 52ch; margin-inline: auto; color: var(--muted); font-size: clamp(1rem, 2vw, 1.2rem); text-wrap: pretty; }
+.cta { display: flex; gap: 1rem; justify-content: center; margin-top: 2.5rem; flex-wrap: wrap; }
+
+/* Animated conic-gradient border button */
+.btn {
+  --angle: 0deg;
+  position: relative; display: inline-block; text-decoration: none; font-weight: 500;
+  padding: .95rem 1.8rem; border-radius: 999px; border: 2px solid transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    conic-gradient(from var(--angle), var(--accent), var(--accent-2), var(--accent-3), var(--accent)) border-box;
+  animation: spin 4s linear infinite;
+  transition: translate .3s, box-shadow .3s;
+  &:hover { translate: 0 -3px; box-shadow: 0 15px 40px -10px var(--accent); }
+  &.ghost { background: transparent; border-color: var(--line); animation: none; }
+}
+@keyframes spin { to { --angle: 360deg; } }
+
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; translate: -50%;
+  font: .75rem var(--mono); color: var(--muted); letter-spacing: .2em;
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob { 50% { translate: -50% 8px; } }
+
+/* ---------- Marquee ---------- */
+.marquee {
+  border-block: 1px solid var(--line); padding-block: 1.4rem; overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  & .track { display: flex; width: max-content; gap: 3rem; animation: marquee 35s linear infinite; }
+  & span { font: 400 clamp(1.5rem, 4vw, 2.6rem) var(--serif); font-style: italic; white-space: nowrap; }
+  & span:nth-child(even) { font-family: var(--sans); font-style: normal; font-weight: 700; color: transparent; -webkit-text-stroke: 1px var(--text); }
+  &:hover .track { animation-play-state: paused; }
+}
+@keyframes marquee { to { translate: -50%; } }
+
+/* ---------- Section headings ---------- */
+section { padding-block: clamp(5rem, 12vw, 9rem); }
+.eyebrow { font: 500 .8rem var(--mono); color: var(--accent); letter-spacing: .15em; text-transform: uppercase; }
+h2 {
+  font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -.04em; margin: .8rem 0 3rem;
+  text-wrap: balance;
+  & em { font-family: var(--serif); font-weight: 400; }
+}
+
+/* Reveal on scroll (scroll-driven) */
+.reveal {
+  animation: reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+@keyframes reveal { from { opacity: 0; translate: 0 60px; scale: .96; filter: blur(6px); } }
+
+/* ---------- Bento grid (About) ---------- */
+.bento {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(180px, auto);
+}
+.card {
+  container-type: inline-size;
+  position: relative; overflow: hidden; padding: 1.75rem;
+  border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--surface); backdrop-filter: blur(20px);
+  transition: border-color .4s, translate .4s;
+  /* Spotlight that follows the cursor (set via JS) */
+  &::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--accent) 22%, transparent), transparent 60%);
+  }
+  &:hover { border-color: color-mix(in oklch, var(--accent) 50%, transparent); translate: 0 -4px; }
+  &:hover::before { opacity: 1; }
+  & h3 { font-size: 1.3rem; letter-spacing: -.02em; margin-bottom: .5rem; }
+  & p { color: var(--muted); }
+}
+.span-2 { grid-column: span 2; }
+.row-2  { grid-row: span 2; }
+.big-num {
+  font: 700 clamp(3rem, 30cqi, 6rem) var(--sans); letter-spacing: -.06em; line-height: 1;
+  background: linear-gradient(var(--text), var(--muted)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.avatar {
+  aspect-ratio: 1; border-radius: calc(var(--radius) - .5rem); margin-bottom: 1.25rem;
+  background:
+    radial-gradient(circle at 30% 30%, var(--accent-2), transparent 50%),
+    radial-gradient(circle at 70% 70%, var(--accent-3), transparent 50%),
+    var(--accent);
+  display: grid; place-items: center; font: 400 5rem var(--serif); color: oklch(15% 0 0);
+}
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem;
+  & span { font: .8rem var(--mono); padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--line); }
+}
+/* Container query: card layout adapts to its own width */
+@container (min-width: 420px) {
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: end; }
+}
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .row-2 { grid-row: auto; }
+}
+@media (max-width: 560px) {
+  .bento { grid-template-columns: 1fr; }
+  .span-2 { grid-column: auto; }
+}
+
+/* ---------- Projects ---------- */
+.projects { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+/* :has() — dim siblings when one project is hovered */
+.projects:has(.project:hover) .project:not(:hover) { opacity: .45; filter: grayscale(.6); }
+.project {
+  text-decoration: none; display: block; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--line); background: var(--surface);
+  transition: opacity .4s, filter .4s, transform .5s cubic-bezier(.2,.8,.2,1);
+  &:hover { transform: perspective(900px) rotateX(3deg) translateY(-6px); }
+  & .thumb {
+    aspect-ratio: 16/10; position: relative; overflow: hidden;
+    background: var(--g);
+    & b {
+      position: absolute; inset: 15% 12% -10%; border-radius: 1rem 1rem 0 0;
+      background: color-mix(in oklch, var(--bg) 85%, transparent);
+      box-shadow: 0 30px 60px -20px oklch(0% 0 0 / .6);
+      transition: translate .6s cubic-bezier(.2,.8,.2,1);
+      background-image:
+        linear-gradient(var(--line) 0 0), linear-gradient(var(--line) 0 0), linear-gradient(var(--line) 0 0);
+      background-size: 40% 10px, 70% 10px, 55% 10px;
+      background-position: 1.5rem 1.5rem, 1.5rem 3rem, 1.5rem 4.5rem;
+      background-repeat: no-repeat;
+    }
+  }
+  &:hover .thumb b { translate: 0 -8%; }
+  & .meta { padding: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+  & h3 { font-size: 1.35rem; letter-spacing: -.02em; }
+  & p { color: var(--muted); font-size: .95rem; }
+  & .arrow {
+    flex: none; width: 2.6rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid var(--line); transition: rotate .4s, background .4s;
+  }
+  &:hover .arrow { rotate: -45deg; background: var(--accent); color: oklch(15% 0 0); }
+  & .tags { font: .75rem var(--mono); color: var(--accent); margin-bottom: .4rem; }
+}
+
+/* ---------- Experience timeline ---------- */
+.timeline { position: relative; display: grid; gap: 0; }
+.job {
+  display: grid; grid-template-columns: 10rem 1fr auto; gap: 2rem; align-items: baseline;
+  padding-block: 2rem; border-top: 1px solid var(--line);
+  transition: padding .4s;
+  & time { font: .85rem var(--mono); color: var(--muted); }
+  & h3 { font-size: clamp(1.3rem, 3vw, 2rem); letter-spacing: -.03em; font-weight: 500; }
+  & p { color: var(--muted); max-width: 60ch; }
+  & span { font: .8rem var(--mono); color: var(--accent); }
+  &:hover { padding-inline: 1rem; }
+  &:hover h3 { font-family: var(--serif); font-style: italic; }
+  &:last-child { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 700px) { .job { grid-template-columns: 1fr; gap: .4rem; } }
+
+/* ---------- Contact ---------- */
+.contact { text-align: center; }
+.mega {
+  display: inline-block; text-decoration: none;
+  font-size: clamp(2.5rem, 10vw, 8rem); letter-spacing: -.05em; font-weight: 700; line-height: 1;
+  background: linear-gradient(90deg, var(--text) 50%, var(--accent) 50%);
+  background-size: 200% 100%; background-position: 0 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: background-position .7s cubic-bezier(.7,0,.2,1);
+  &:hover { background-position: -100% 0; }
+}
+.socials { display: flex; justify-content: center; gap: 1rem; margin-top: 3rem; flex-wrap: wrap; }
+
+footer {
+  padding-block: 2rem; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  font: .8rem var(--mono); color: var(--muted);
+}
+
+/* Custom cursor blob (fine pointers only) */
+.cursor {
+  position: fixed; top: 0; left: 0; width: 2.5rem; aspect-ratio: 1; border-radius: 50%;
+  pointer-events: none; z-index: 90; mix-blend-mode: difference; background: white;
+  translate: -50% -50%; transition: width .3s, scale .3s; display: none;
+}
+@media (pointer: fine) { .cursor { display: block; } }
+body:has(a:hover, button:hover) .cursor { scale: 1.8; }
+
+/* View transition for theme toggle */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: circle-in .7s cubic-bezier(.7,0,.2,1); }
+@keyframes circle-in { from { clip-path: circle(0 at var(--vx, 50%) var(--vy, 0%)); } to { clip-path: circle(150% at var(--vx, 50%) var(--vy, 0%)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .cursor { display: none; }
+}
+@supports not (animation-timeline: view()) { .reveal { animation: none; } }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<nav aria-label="Main">
+  <a href="#top" class="keep">AM</a>
+  <a href="#about">About</a>
+  <a href="#work">Work</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact" class="keep">Contact</a>
+  <button id="theme" aria-label="Toggle theme">◐</button>
+</nav>
+
+<header class="hero" id="top">
+  <span class="badge"><i></i> Available for freelance — 2027</span>
+  <h1>Designing <em>delightful</em><br>digital things.</h1>
+  <p>I'm Alex Morgan, a designer & front-end developer crafting interfaces that feel alive. Placeholder bio goes here — replace with your own story.</p>
+  <div class="cta">
+    <a class="btn" href="#work">View my work</a>
+    <a class="btn ghost" href="#contact">Get in touch</a>
+  </div>
+  <span class="scroll-hint">SCROLL ↓</span>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Product Design</span><span>Creative Dev</span><span>Motion</span><span>Design Systems</span><span>Brand Identity</span><span>Prototyping</span>
+    <span>Product Design</span><span>Creative Dev</span><span>Motion</span><span>Design Systems</span><span>Brand Identity</span><span>Prototyping</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="about">
+    <p class="eyebrow reveal">01 — About</p>
+    <h2 class="reveal">A little bit <em>about me</em></h2>
+    <div class="bento">
+      <article class="card row-2 reveal">
+        <div class="avatar">A</div>
+        <h3>Hi, I'm Alex 👋</h3>
+        <p>Based in Somewhere City. Lorem ipsum dolor sit amet, consectetur adipiscing elit. I love turning complex problems into simple, beautiful experiences.</p>
+      </article>
+      <article class="card span-2 reveal">
+        <div class="split">
+          <div class="big-num">8+</div>
+          <div><h3>Years of experience</h3><p>Shipping products for startups, agencies and studios across the globe.</p></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="big-num">40</div>
+        <p>Projects launched</p>
+      </article>
+      <article class="card reveal">
+        <div class="big-num">12</div>
+        <p>Awards & features</p>
+      </article>
+      <article class="card span-2 reveal">
+        <h3>Toolbox</h3>
+        <p>The stack I reach for most often.</p>
+        <div class="chips"><span>Figma</span><span>TypeScript</span><span>React</span><span>Astro</span><span>GSAP</span><span>Three.js</span><span>CSS (obviously)</span></div>
+      </article>
+      <article class="card span-2 reveal">
+        <h3>Currently</h3>
+        <p>Exploring generative typography, learning Rust, and drinking too much coffee. Placeholder text — swap in what you're up to.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="work">
+    <p class="eyebrow reveal">02 — Selected work</p>
+    <h2 class="reveal">Things I've <em>built</em></h2>
+    <div class="projects">
+      <a class="project reveal" href="#" style="--g: linear-gradient(135deg, oklch(70% .2 280), oklch(75% .17 340))">
+        <div class="thumb"><b></b></div>
+        <div class="meta"><div><div class="tags">WEB APP · 2026</div><h3>Project Nebula</h3><p>A placeholder SaaS dashboard redesign.</p></div><span class="arrow">→</span></div>
+      </a>
+      <a class="project reveal" href="#" style="--g: linear-gradient(135deg, oklch(78% .17 160), oklch(70% .15 220))">
+        <div class="thumb"><b></b></div>
+        <div class="meta"><div><div class="tags">BRANDING · 2025</div><h3>Verdant Studio</h3><p>Identity system for a fictional plant shop.</p></div><span class="arrow">→</span></div>
+      </a>
+      <a class="project reveal" href="#" style="--g: linear-gradient(135deg, oklch(80% .16 80), oklch(70% .2 30))">
+        <div class="thumb"><b></b></div>
+        <div class="meta"><div><div class="tags">MOBILE · 2025</div><h3>Pulse Fitness</h3><p>iOS app concept with playful micro-interactions.</p></div><span class="arrow">→</span></div>
+      </a>
+      <a class="project reveal" href="#" style="--g: linear-gradient(135deg, oklch(65% .2 250), oklch(80% .12 200))">
+        <div class="thumb"><b></b></div>
+        <div class="meta"><div><div class="tags">CREATIVE DEV · 2024</div><h3>Orbit Lab</h3><p>WebGL experiment exploring generative motion.</p></div><span class="arrow">→</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="experience">
+    <p class="eyebrow reveal">03 — Experience</p>
+    <h2 class="reveal">Where I've <em>worked</em></h2>
+    <div class="timeline">
+      <div class="job reveal"><time>2024 — Now</time><div><h3>Senior Designer, Acme Co.</h3><p>Leading the design system and front-end craft for a placeholder product used by millions.</p></div><span>Remote</span></div>
+      <div class="job reveal"><time>2021 — 2024</time><div><h3>Product Designer, Studio Nova</h3><p>Designed and prototyped digital experiences for brands in fintech and culture.</p></div><span>Berlin</span></div>
+      <div class="job reveal"><time>2018 — 2021</time><div><h3>Front-end Dev, Pixel & Co.</h3><p>Built marketing sites and interactive campaigns with a focus on motion.</p></div><span>London</span></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <p class="eyebrow reveal">04 — Contact</p>
+    <h2 class="reveal">Let's make something <em>great</em></h2>
+    <a class="mega reveal" href="mailto:hello@example.com">hello@example.com</a>
+    <div class="socials reveal">
+      <a class="btn ghost" href="#">GitHub</a>
+      <a class="btn ghost" href="#">LinkedIn</a>
+      <a class="btn ghost" href="#">Dribbble</a>
+      <a class="btn ghost" href="#">Read.cv</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Alex Morgan</span>
+    <span id="clock">Local time —</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</main>
+
+<script>
+  // Cursor-following spotlight on cards
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    c.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }));
+
+  // Smooth custom cursor
+  const cur = document.querySelector('.cursor');
+  let x = 0, y = 0, cx = 0, cy = 0;
+  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; });
+  (function loop() { cx += (x - cx) * .18; cy += (y - cy) * .18; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); })();
+
+  // Theme toggle with View Transitions circular reveal
+  const btn = document.getElementById('theme');
+  btn.addEventListener('click', e => {
+    const root = document.documentElement;
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const current = root.dataset.theme || (dark ? 'dark' : 'light');
+    root.style.setProperty('--vx', e.clientX + 'px');
+    root.style.setProperty('--vy', e.clientY + 'px');
+    const flip = () => root.dataset.theme = current === 'dark' ? 'light' : 'dark';
+    document.startViewTransition ? document.startViewTransition(flip) : flip();
+  });
+
+  // Footer clock
+  const clock = document.getElementById('clock');
+  const tick = () => clock.textContent = 'Local time ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  tick(); setInterval(tick, 30000);
+</script>
+</body>
+</html>
